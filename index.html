@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Portfolio</title>
+    <style>
+        /* Color theme */
+        :root {
+            --light-brown: #a67c52;
+            --dark-brown: #5b3a1a;
+            --darker-brown: #3b2a0a;
+            --white: #ffffff;
+            --light-bg: #f9f5f0;
+            --gray-text: #5a4a3c;
+            --shadow-color: rgba(166, 124, 82, 0.4);
+        }
+
+        /* Reset */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-brown);
+        }
+
+        /* Navbar */
+        nav {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--light-brown);
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            flex-grow: 1;
+            justify-content: flex-end;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--light-brown);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: var(--darker-brown);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            margin-left: 20px;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--light-brown);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Active Hamburger Animation */
+        .hamburger.active div:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active div:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active div:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 55px;
+                right: -100%;
+                height: calc(100vh - 55px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                width: 200px;
+                padding-top: 30px;
+                gap: 25px;
+                box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+            background-color: var(--white);
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px var(--shadow-color);
+        }
+
+        section h2 {
+            border-bottom: 3px solid var(--light-brown);
+            padding-bottom: 10px;
+            color: var(--light-brown);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        /* About Me */
+        #about p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--dark-brown);
+        }
+
+        /* Projects */
+        #projects .project-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .project {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            transition: transform 0.3s ease;
+            color: var(--dark-brown);
+        }
+
+        .project:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .project h3 {
+            margin-top: 0;
+            color: var(--dark-brown);
+        }
+
+        /* Education */
+        #education ul {
+            list-style: none;
+            padding-left: 0;
+            font-size: 1.1rem;
+            color: var(--dark-brown);
+        }
+
+        #education li {
+            margin-bottom: 15px;
+            background: var(--light-bg);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        /* Contact */
+        #contact form {
+            max-width: 100%;
+            width: 100%;
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px var(--shadow-color);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #contact label {
+            font-weight: 600;
+            color: var(--light-brown);
+        }
+
+        #contact input,
+        #contact textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--light-brown);
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: var(--white);
+            color: var(--dark-brown);
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        #contact input:focus,
+        #contact textarea:focus {
+            border-color: var(--darker-brown);
+            outline: none;
+        }
+
+        #contact button {
+            background-color: var(--light-brown);
+            color: var(--white);
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            align-self: flex-start;
+        }
+
+        #contact button:hover {
+            background-color: var(--darker-brown);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--light-brown);
+            color: var(--white);
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 -2px 5px var(--shadow-color);
+            margin-top: 60px;
+        }
+        .img-wrapper{
+            width: 200px;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 100%;
+        }
+        .img-wrapper img{
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Responsive Projects */
+        @media (max-width: 700px) {
+            #projects .project-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">My Portfolio</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" role="button" tabindex="0">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- About Me Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-container">
+                <div class="img-wrapper">
+                    <img src="img.avif" alt="Adarsh's photo" class="profile-pic" />
+                </div>
+                <p>Hello! I am Adarsh, a passionate developer studying at NSUT. I enjoy building modern and responsive
+                    web applications with the latest technologies and strive to create impactful digital experiences.
+                </p>
+            </div>
+        </section>
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="project-list">
+                <div class="project">
+                    <h3>EcoTrack</h3>
+                    <p>A sustainability tracking app that helps users monitor their carbon footprint using React and
+                        Node.js.</p>
+                </div>
+                <div class="project">
+                    <h3>TravelMate</h3>
+                    <p>A social travel planner connecting users to share itineraries, built with Vue.js and Firebase.
+                    </p>
+                </div>
+                <div class="project">
+                    <h3>FitLife</h3>
+                    <p>A fitness tracking web app with personalized workout plans and progress visualization using
+                        Angular and D3.js.</p>
+                </div>
+                <div class="project">
+                    <h3>FoodieFinder</h3>
+                    <p>A restaurant discovery platform integrating Google Maps API, created with React and Express.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Educational Qualification</h2>
+            <ul>
+                <li>
+                    <strong>Bachelor of Science in Computer Science</strong><br />
+                    Cambridge University, Year of Graduation
+                </li>
+                <li>
+                    <strong>High School Diploma</strong><br />
+                    NSUT, Year of Graduation
+                </li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Information</h2>
+            <form action="#" method="POST">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="Your Name" />
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="Your Email" />
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Your Message"></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 Adarsh. All rights reserved.
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            hamburger.classList.toggle('active');
+            const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.setAttribute('aria-expanded', !expanded);
+        });
+
+        // Close menu on nav link click (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('open')) {
+                    navLinks.classList.remove('open');
+                    hamburger.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', false);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
